@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanWear - Commander</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:linear-gradient(135deg,#111,#444);
+color:white;
+}
+
+.navbar h2{
+font-size:22px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+}
+
+/* FORM */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:80vh;
+}
+
+form{
+background:white;
+padding:30px;
+border-radius:15px;
+width:350px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+form h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#000;
+color:white;
+border:none;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>UrbanWear 👕</h2>
+
+<div>
+<a href="index.html">Accueil</a>
+<a href="products.html">Produits</a>
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="container">
+
+<form onsubmit="sendToWhatsApp(); return false;">
+
+<h2>Commander 🛒</h2>
+
+<input type="text" id="name" placeholder="Nom complet" required>
+
+<input type="text" id="product" placeholder="Nom du produit" required>
+
+<input type="text" id="phone" placeholder="Numéro téléphone" required>
+
+<textarea id="address" placeholder="Adresse" required></textarea>
+
+<button type="submit">
+Envoyer Commande
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+function sendToWhatsApp(){
+
+let name=document.getElementById("name").value;
+let product=document.getElementById("product").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+
+let number="213XXXXXXXXX"; 
+
+let message=
+"Nouvelle commande:%0A"+
+"Nom: "+name+"%0A"+
+"Produit: "+product+"%0A"+
+"Telephone: "+phone+"%0A"+
+"Adresse: "+address;
+
+let url="https://wa.me/"+number+"?text="+message;
+
+window.open(url,'_blank');
+
+}
+
+</script>
+
+</body>
+</html>
